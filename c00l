@@ -2,7 +2,7 @@
 
 local PRIVATE_MODEL_ID = 140005809574272
 
--- SERVICES
+
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -10,13 +10,13 @@ local TweenService = game:GetService("TweenService")
 local Debris = game:GetService("Debris")
 local Workspace = game:GetService("Workspace")
 
--- PLAYER
+
 local Player = Players.LocalPlayer
 local Character = Player.Character or Player.CharacterAdded:Wait()
 local Humanoid = Character:WaitForChild("Humanoid")
 local RootPart = Character:WaitForChild("HumanoidRootPart")
 
--- SPEED SETTINGS
+
 local WALK_SPEED = 7.75
 local RUN_SPEED = 28
 
@@ -26,7 +26,7 @@ local currentAnim
 local lastAnimTime = 0
 local speedTween
 
--- Setup música de fundo
+
 local bgm = Instance.new("Sound")
 bgm.SoundId = "rbxassetid://133411773241503"
 bgm.Volume = 2
@@ -35,17 +35,17 @@ bgm.PlaybackSpeed = 0.09
 bgm.Parent = workspace
 bgm:Play()
 
--- LOAD Animator6D
+
 if not getgenv().Animator6DLoadedPro then
 	loadstring(game:HttpGet("https://raw.githubusercontent.com/gObl00x/Stuff/refs/heads/main/Animator6D.lua"))()
 	repeat task.wait() until getgenv().Animator6DLoadedPro
 end
 
--- LOAD MODEL
-local model = game:GetObjects("rbxassetid://"..PRIVATE_MODEL_ID)[1]
-assert(model, "Falha ao carregar modelo")
 
--- SCAN ANIMATIONS
+local model = game:GetObjects("rbxassetid://"..PRIVATE_MODEL_ID)[1]
+assert(model, "Failed to load mododel")
+
+
 local Animations = {}
 local function scan(o)
 	if o:IsA("KeyframeSequence") then
@@ -67,7 +67,7 @@ local function GetDuration(kf)
 	return maxTime
 end
 
--- BASIC ANIMS
+
 local IdleKF, WalkKF, RunKF, JumpKF, SitKF
 IdleKF = Animations[1]
 WalkKF = Animations[1]
@@ -105,17 +105,17 @@ local function Play(kf, looped)
 	currentAnim = kf
 end
 
--- FUNÇÃO PARA BLOQUEAR MOVIMENTO
+
 local function BlockMovement()
 	Humanoid.WalkSpeed = 0
 end
 
--- FUNÇÃO PARA LIBERAR MOVIMENTO
+
 local function UnblockMovement()
 	Humanoid.WalkSpeed = RunMode and RUN_SPEED or WALK_SPEED
 end
 
--- MOVEMENT SYSTEM (pausa quando habilidade ativa)
+
 RunService.RenderStepped:Connect(function()
 	if UsingAbility then return end
 
@@ -152,7 +152,7 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 
 	if UsingAbility then return end
 
-	-- M1 (mouse button 1)
+
 	if input.UserInputType == Enum.UserInputType.MouseButton1 then
 		UsingAbility = true
 		-- Tocar animação 11 uma vez e som 136372978658342 + som extra 136372978658342
@@ -167,7 +167,7 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 		UsingAbility = false
 	end
 
-	-- Q (prende movimento)
+
 	if key == Enum.KeyCode.Q then
 		UsingAbility = true
 		BlockMovement()
@@ -188,7 +188,7 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 		UsingAbility = false
 	end
 
-	-- R (prende movimento)
+
 	if key == Enum.KeyCode.R then
 		UsingAbility = true
 		BlockMovement()
@@ -209,7 +209,7 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 		UsingAbility = false
 	end
 
-	-- Z (prende movimento)
+
 	if key == Enum.KeyCode.Z then
 		UsingAbility = true
 		BlockMovement()
@@ -230,7 +230,7 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 		UsingAbility = false
 	end
 
-	-- 1 (prende movimento)
+
 	if key == Enum.KeyCode.One then
 		UsingAbility = true
 		BlockMovement()
@@ -253,7 +253,7 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 		UsingAbility = false
 	end
 
-	-- 2 (não prende movimento)
+
 	if key == Enum.KeyCode.Two then
 		UsingAbility = true
 		Play(Animations[7], false)
@@ -267,7 +267,7 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 		UsingAbility = false
 	end
 
-	-- 3 (pode ser cancelada se mover)
+
 	if key == Enum.KeyCode.Three then
 		UsingAbility = true
 		Play(Animations[18], false)
@@ -285,7 +285,7 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 		UsingAbility = false
 	end
 
-	-- E (dash automático)
+
 	if key == Enum.KeyCode.E then
 		UsingAbility = true
 		BlockMovement() -- trava movimento na primeira animação
@@ -299,14 +299,14 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 
 		task.wait(GetDuration(Animations[20])) -- espera primeira animação acabar
 
-		UnblockMovement() -- libera movimento para o dash
+		UnblockMovement()
 
-		-- Dash automático pra frente
+
 		local dashTime = 1.34
 		local dashSpeed = 90
 		local startTime = tick()
 
-		Play(Animations[21], true) -- animação loop dash
+		Play(Animations[21], true) 
 
 		local connection
 		connection = RunService.Heartbeat:Connect(function(dt)
@@ -314,7 +314,7 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 			if elapsed >= dashTime then
 				connection:Disconnect()
 
-				-- Exemplo de detecção de acerto (ajuste conforme seu jogo)
+				
 				local hitSomeone = false -- substitua pela sua lógica real de hit
 
 				if hitSomeone then
@@ -352,3 +352,4 @@ StarterGui:SetCore("SendNotification", {
     Duration = 5,
     Icon = "rbxassetid://101297422645108"
 })
+-- warning:This is a slop code
